@@ -2,12 +2,13 @@ import comics from "./comics.json";
 import { origin } from "./site.js";
 
 export function loader({ params }) {
-  const number = params.number ?? "470";
+  const numbers = Object.keys(comics);
+  const number = params.number ?? numbers.at(-1);
   if (!Object.hasOwn(comics, number)) {
     throw new Response("Planche introuvable", { status: 404 });
   }
   const [title, description] = comics[number];
-  return { number, title, description, numbers: Object.keys(comics) };
+  return { number, title, description, numbers };
 }
 
 export function meta({ data }) {

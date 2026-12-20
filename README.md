@@ -29,4 +29,4 @@ Le format des meta-données est le suivant
 
 React Router génère une page HTML par numéro de `src/comics.json` et un
 `sitemap.xml`. Pour ajouter une planche, ajoutez aussi son titre et son
-sous-titre à cet index. La page d’accueil affiche la planche nº 470.
+sous-titre à cet index. La page d’accueil affiche la dernière planche disponible.
