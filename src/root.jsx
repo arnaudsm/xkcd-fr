@@ -1,4 +1,12 @@
-import { Links, Meta, Outlet, Scripts } from "react-router";
+import {
+  Link,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  useLoaderData,
+  useNavigate,
+} from "react-router";
 import "./index.css";
 
 export default function Root() {
@@ -56,5 +64,50 @@ export default function Root() {
         <Scripts />
       </body>
     </html>
+  );
+}
+
+function Navbar() {
+  const { number, numbers } = useLoaderData();
+  const navigate = useNavigate();
+  const index = numbers.indexOf(number);
+  const previous = numbers.at(index - 1);
+  const next = numbers[index + 1] ?? numbers.at(-1);
+
+  function randomComic() {
+    const random = numbers[Math.floor(Math.random() * numbers.length)];
+    navigate(`/${random}/`);
+  }
+
+  return (
+    <nav className="nav">
+      <Link to={`/${numbers[0]}/`} aria-label="Première planche">
+        {"|<"}
+      </Link>
+      <Link to={`/${previous}/`}>{"< Avant"}</Link>
+      <button type="button" onClick={randomComic}>
+        Aléatoire
+      </button>
+      <Link to={`/${next}/`}>{"Après >"}</Link>
+      <Link to={`/${numbers.at(-1)}/`} aria-label="Dernière planche">
+        {">|"}
+      </Link>
+    </nav>
+  );
+}
+
+export function Comic() {
+  const { number, title, description } = useLoaderData();
+  return (
+    <main className="box comic">
+      <h1>{title}</h1>
+      <Navbar />
+      <img src={`/comics/${number}.jpg`} title={description} alt={title} />
+      <Navbar />
+      <div>
+        {"Le strip original : "}
+        <a href={`https://xkcd.com/${number}/`}>https://xkcd.com/{number}/</a>
+      </div>
+    </main>
   );
 }
