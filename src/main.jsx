@@ -95,7 +95,7 @@ function App() {
       <div className="box">
         <div className="footer">
           <div>
-            {"Traduit par Sophie, Phiip et Antoine de "}
+            {"Premières traductions par Sophie, Phiip et Antoine de "}
             <a href="https://www.lapin.org/">Lapin.org</a>,<br />
             puis repris et hébergé par <a href="https://arnaud.at">Arnaudsm</a>.
           </div>
