@@ -21,6 +21,12 @@ Le format des meta-données est le suivant
 ```
 
 # Développement
-- `npm` et `yarn` sont pré-requis
+- Node.js 22.12+ et Yarn 1 sont prérequis
 - `yarn` pour installer les dépendances
-- `yarn dev` pour lancer le server local
+- `yarn dev` pour lancer le serveur local
+- `yarn build` pour générer le site statique dans `dist/`
+- `yarn preview` pour tester le résultat en local
+
+React Router génère une page HTML par numéro de `src/comics.json` et un
+`sitemap.xml`. Pour ajouter une planche, ajoutez aussi son titre et son
+sous-titre à cet index. La page d’accueil affiche la dernière planche disponible.
